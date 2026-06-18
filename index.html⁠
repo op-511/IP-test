@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM_FAILURE</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding-top: 50px;
+            direction: rtl;
+        }
+        .matrix {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .danger {
+            color: red;
+            font-weight: bold;
+            font-size: 28px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="danger">تم رصد وتحديد الحساب بنجاح...</div>
+    <br><br>
+    <div class="matrix">
+        <p>جاري سحب البيانات المرتبطة بـالهاتف بـ Sony ID...</p>
+        <p>نوع جهازك الحالي: <span id="device-info" style="color: white;">جاري الفحص...</span></p>
+        <p>حالة الاتصال: <span style="color: white;">نشط (ONLINE)</span></p>
+        <p>نظام التشغيل: <span id="os-info" style="color: white;">..</span></p>
+    </div>
+    <br>
+    <hr style="border-color: #00ff00;">
+    <br>
+    <h2 style="color: yellow;">"مسوي قادح يوم جبت صورتي؟ انا اجيبك واجيب حساباتك كلها والبادي اضلم "</h2>
+
+    <script>
+        // كود جافاسكريبت يلقط نوع المتصفح والنظام عشان يصدمه
+        function getDeviceInfo() {
+            let userAgent = navigator.userAgent;
+            let deviceSpan = document.getElementById('device-info');
+            let osSpan = document.getElementById('os-info');
+            
+            if (/iPhone|iPad|iPod/i.test(userAgent)) {
+                deviceSpan.innerText = "Apple iOS Device";
+                osSpan.innerText = "iOS (Safari/Chrome Mobile)";
+            } else if (/Android/i.test(userAgent)) {
+                deviceSpan.innerText = "Android Device";
+                osSpan.innerText = "Android OS";
+            } else if (/Windows/i.test(userAgent)) {
+                deviceSpan.innerText = "Windows PC";
+                osSpan.innerText = "Windows OS";
+            } else {
+                deviceSpan.innerText = "Sony PlayStation / Mobile Device";
+                osSpan.innerText = "Web Browser Console";
+            }
+        }
+        window.onload = getDeviceInfo;
+    </script>
+</body>
+</html>
